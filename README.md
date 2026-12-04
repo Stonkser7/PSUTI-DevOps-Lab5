@@ -54,12 +54,6 @@ docker compose logs -f backend
 curl http://localhost:8080/health/ready
 ```
 
-Открыть документацию API:
-
-```text
-http://localhost:8080/docs
-```
-
 ## Остановка
 
 Остановить контейнеры, сохранив данные базы:
