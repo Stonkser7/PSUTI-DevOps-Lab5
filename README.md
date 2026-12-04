@@ -14,16 +14,6 @@
 - получение свежих сведений при открытии страницы, по кнопке обновления и автоматически раз в 60 секунд;
 - поиск по каталогу и по сохранённым событиям.
 
-## Архитектура
-
-- `frontend/` — статический frontend на HTML, CSS и JavaScript;
-- `frontend/Dockerfile` — образ NGINX для раздачи frontend;
-- `frontend/nginx.conf` — раздача файлов и проксирование `/api/` в backend;
-- `compose.yml` — PostgreSQL/PostGIS, backend преподавателя и frontend;
-- `postgres_data` — постоянный Docker volume для базы данных.
-
-Браузер обращается к API по относительным адресам `/api/v1/...`. NGINX проксирует эти запросы в сервис `backend` внутри сети Docker. Frontend не обращается к базе напрямую.
-
 ## Запуск
 
 1. Установить Docker Engine и Docker Compose Plugin.
@@ -85,13 +75,6 @@ docker compose down
 ```bash
 docker compose down -v
 ```
-
-## Используемые API-методы
-
-- `GET /api/v1/events?page=1&page_size=24&status=published&include=venue,artist` — каталог опубликованных событий;
-- `GET /api/v1/events/{id}?include=venue,artist` — актуальные сведения о конкретном сохранённом событии.
-
-В ответе события backend возвращает текущую цену в рублях (`price_rub`), проданное количество (`sold_tickets`) и доступный остаток (`available_tickets`). Последнее поле вычисляется сервером как квота минус подтверждённые бронирования.
 
 ## Хранение избранного
 
