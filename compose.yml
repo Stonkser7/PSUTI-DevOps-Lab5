@@ -6,7 +6,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-kazan_events}
       POSTGRES_USER: ${POSTGRES_USER:-kazan}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-3717}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -24,7 +24,7 @@ services:
       PG_PORT: "5432"
       PG_DB_NAME: ${POSTGRES_DB:-kazan_events}
       PG_USER_NAME: ${POSTGRES_USER:-kazan}
-      PG_USER_PASSWORD: ${POSTGRES_PASSWORD:-3717}
+      PG_USER_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local}
       SEED_MODE: sample
     depends_on:
       db:
