@@ -27,7 +27,7 @@
 4. Из корня проекта собрать и запустить приложение:
 
    ```bash
-   docker compose up -d
+   docker compose up -d --build
    ```
 
 5. Открыть в браузере `http://localhost:8080`.
